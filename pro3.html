@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>project3</title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                scroll-behavior: smooth;
+                font-family: Arial, sans-serif;
+            }
+
+            body{
+                background: #f7f9fc;
+            }
+
+            header{
+                background: #0a4fa3;
+                color: white;
+                padding: 15px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+
+            nav ul{
+                display: flex;
+                list-style: none;
+                gap: 20px;
+            }
+
+            nav a{
+                color: white;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            .hero{
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                padding: 70px 40px;
+                background-color: white;
+            }
+
+            .hero .profile{
+                width: 230px;
+                border-radius: 50%;
+            }
+            .hero-text h2{
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+            .hero-text p{
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+
+            .btn{
+                background-color: #0a4fa3;
+                color: white;
+                padding: 12px 20px;
+                border: none;
+                display: inline-block;
+                margin-top: 15px;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            .section{
+                padding: 60px 30px;
+                text-align: center;
+            }
+
+            .gray{
+                background-color: #eef2f7;
+            }
+            
+            .services-grid{
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+                gap: 20px;
+                max-width: 900px;
+                margin: auto;
+            }
+
+            .service-card{
+                background: white;
+                padding: 25px;
+                border-radius: 12px;
+                box-shadow: 0 10px 20px rgba(0,0,0,1);
+                font-size: 18px;
+            }
+
+            .projects{
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .project-card{
+                background: white;
+                padding: 15px;
+                width: 250px;
+                border-radius: 12px;
+                box-shadow: 0 10px 20px rgba(0,0,0,1);
+                text-align: center;
+            }
+
+            .project-card img{
+                width: 100%;
+                border-radius: 8px;
+                margin-bottom: auto;
+            }
+
+            .contact-info{
+                max-width: 400px;
+                margin: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .contact-info p,.socials a{
+                font-size: 16px;
+                color: #333;
+            }
+            
+            .socials{
+                margin-top: 15px;
+            }
+
+            .socials a{
+                font-size: 25px;
+                margin: 5px;
+                color: #0a4fa3;
+                text-decoration: none;
+            }
+            
+            footer{
+                background-color: #0a4fa3;
+                color: white;
+                padding: 15px;
+                text-align: center;
+            }
+
+            .fade{
+                animation:fadeup 1s ease forwards;
+            }
+
+            @keyframes fadeup {
+                from{opacity: 0; transform: translateY(40px);}
+                to{opacity: 1; transform: translateY(0);}
+            }
+
+            @media(max-width:789px){
+                .hero{
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                nav ul{
+                    gap: 10px;
+                }
+
+                header{
+                    flex-direction: row;
+                }
+
+                .projects{
+                    flex-direction: column;
+                    text-align: center;
+                }
+            }
+
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1 class="logo">Bruktawit Abraham</h1>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+        <section class="hero fade">
+            <div class="hero-text">
+            <h2>Hi, I am Bruktawit</h2>
+            <p>Freshman, Learning Web Development & passionate About Software.</p>
+            <a href="resume.pdf" class="btn">Downlode CV</a>
+            </div>
+            <img src="profile.jpg" class="profile" alt="my profile">
+        </section>
+        <section id="about" class="section fade">
+            <h2>About Me</h2><br><br>
+            <p>
+                I am a freshman student eager to learn front-end development and software engineering.
+                I enjoy exploring coding project and building my skill in web development. 
+            </p>
+        </section>
+        <section id="services" class="section gray fade">
+            <h2>Services</h2><br><br>
+            <div class="services-grid">
+                <div class="services-card">
+                    WEB DESIGN <br> Clean responsive website.
+                </div>
+                <div Class="services-card" >
+                    HTML & CSS <br> Modern layout & animation 
+                </div>
+                <div class="services-card">
+                    PROJECT <br> School & personal builds.
+                </div>
+            </div>
+        </section>
+        <section id="work" class="section fade">
+            <h2>Project</h2><br><br>
+            <div class="projects">
+                <div class="project-card">
+                    <img src="restau.jpg" alt="restaurant page">
+                    <h3>Restautrant page</h3>
+                    <p>Single page HTML/css site.</p>
+                </div>
+                <div class="project-card">
+                    <img src="budget.jpg" alt="Budget Checker">
+                    <h3>Budjet Checker</h3>
+                    <p>Javascript ini project.</p>
+                </div>
+                <div class="project-card">
+                    <img src="profo.jpg" alt="portfolio">
+                    <h3>Portfolio</h3>
+                    <p>This very site.</p>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="section gray fade">
+            <h2>Contact</h2><br><br>
+            <div>
+                <p>Email: bruktawitabraham7@gmail.com</p>
+                <p>GitHub:</p>
+                <p>LinkedIn: https:://www.linkedin.com/in/bruktawit-abraham-5112033a3</p>
+                <div class="socials">
+                    <a href="#">Github</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Twitter</a>
+                </div>                                                                                                                                        
+            </div>
+        </section>
+        <footer>
+            <p>©2026 Bruktawit Abraham </p>
+        </footer>
+    </body>
+</html>

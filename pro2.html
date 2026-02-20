@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial=scale=1.0">
+        <title>project2</title>
+        <style>
+            body{
+                font-family: Arial, Helvetica, sans-serif;
+                background-color: #eef5ff;
+                text-align: center;
+                padding: 60px;
+            }
+            .container{
+                background: white;
+                padding: 30px;
+                max-width: 400px;
+                margin: auto;
+                border-radius: 10px;
+                box-shadow:0 0 10px rgba(0,0,0,1) ;
+            }
+            button{
+                background-color: #1d4ed8;
+                color: white;
+                border: none;
+                padding: 12px;
+                font-size: 16px;
+                cursor: pointer;
+                border-radius: 6px;
+                margin-top: 15px;
+            }
+            button:hover{
+                background-color:  #2563eb;
+            }
+            #result{
+                font-size: 20px;
+                font-weight: bold;
+                margin-top: 20px;
+            }
+        </style>
+        <script>
+            function startTest(){
+                let score = 0;
+                //question 1:sleep
+                let sleep = prompt("How many hours do you sleep per day?")
+                sleep = Number(sleep)
+                if(sleep>=4){
+                    score++;
+                }
+
+                //question 2:music
+                let music = prompt("Do you enjoy music?(yes/no)")
+                music = music.toLowerCase();
+                if (music==="yes") {
+                    score++;
+                }
+
+                //question 3:maths
+                let maths = prompt("What is 2+2?");
+                maths = Number(maths);
+                if (maths===4) {
+                    score++
+                }
+
+                //question 4:tired
+                let tired = prompt("Do you get tired?(yes/no)");
+                tired = tired.toLowerCase();
+                if (tired==="yes") {
+                    score++;
+                }
+
+                //Final result
+                let message = ""
+               if (score>=3) {
+                   message = "You are definitely human!";
+                   document.getElementById("result").innerText = message;
+                }
+                else if(score>=1){
+                    message = "Half human, half robot!"  
+                    document.getElementById("result").innerText = message;
+                }
+               else {
+                    message= "Robot detected!"
+                    document.getElementById("result").innerText = message;
+               }
+               document.getElementById("result").innerText =message;
+            }
+        </script>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Are You a Human?</h2>
+            <p>Answer a few questions and well decide if you're human, robot,or half-way!</p>
+            <button onclick="startTest()">Start Test</button>
+            <p id="result"></p>
+        </div>
+    </body>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial=scale=1.0">
+        <title>project1</title>
+        <style>
+            body{
+                font-family: arial, sans-serif;
+                background: linear-gradient(to right, #5a89b3, #00f2fe);
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .container{
+                background: rgb(170, 169, 201);
+                padding: 30px;
+                border-radius: 12px;
+                text-align: center;
+                width: 320px;
+                box-shadow:0 10px 25px rgba(0, 0, 0, 0.2);
+                animation: fadeIn 1s ease-in;
+            }
+            #checkBtn{
+                padding: 12px 10px;
+                border: none;
+                background: #7794ac;
+                color: rgb(17, 17, 17);
+                border-radius: 8px;
+                border: 20px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: transform 0.3s, background 0.3s;
+            }
+            button:hover{
+                background: #2f8dfc;
+                transform: scale(1.1);
+            }
+            #resultmessage{
+                margin: top 15px;
+                font-weight: bold;
+                font-size: 18px;
+            }
+        </style>
+        <script>
+            let Budget = 2000
+            let totalspent = 0
+            function checkbudjet() {
+                let purpose = document.getElementById("purpose").value;
+                let price = parseFloat(document.getElementById("price").value);
+                let message ="";
+                if (purpose===""|| price<=0) {
+                    message = "please enter valid purpose and price!";
+                    document.getElementById("resultmassage").innerText = message;
+                    return;
+                }
+                totalspent += price
+                if (totalspent > Budget) {
+                    message = "Over budjet!"
+                    document.getElementById("resultmassage").innerText = message;
+                    
+                } else {
+                    message = "Added!"
+                    document.getElementById("resultmassage").innerText = message;
+                    
+                }
+                document.getElementById("resultmessage").innerText =message;
+            }
+        </script>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Personal Budget Checker</h2>
+            <p>click the button to see if you can afford your item.</p>
+                <label>Purpose:</label>
+                <input type="text" placeholder="food,entertainment,..." id="purpose"><br><br>
+                <label>Price:</label>
+                <input type="text" placeholder="eg.$30" id="price"><br><br>
+                <button onclick="checkbudjet()" >Checker purchase</button>
+            <p id="resultmassage"></p>
+        </div>
+    </body>
+    </html>
+   
